@@ -136,7 +136,7 @@ jobs:
           {
             echo "### Database backup"
             if [ -n "$M" ]; then
-              python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); print(f"- **{m[\"backup\"]}** — {m[\"encryptedBytes\"]:,} bytes, verified, {m[\"tables\"]} tables, app {m[\"appVersion\"][:7]}")' "$M"
+              python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); b,n,t,v=m["backup"],m["encryptedBytes"],m["tables"],m["appVersion"][:7]; print(f"- **{b}** — {n:,} bytes, verified, {t} tables, app {v}")' "$M"
               echo "- Kept as: ${{ steps.tier.outputs.tiers }}"
             else
               echo "- No backup was produced. See the log above."
